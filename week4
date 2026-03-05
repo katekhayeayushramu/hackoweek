@@ -1,0 +1,54 @@
+import re
+
+# Stopwords
+stopwords = ["is", "the", "a", "an", "of", "to", "in", "for", "on", "and", "are", "what"]
+
+# Intent Keyword Groups
+admission_keywords = ["admission", "apply", "enroll", "registration"]
+exam_keywords = ["exam", "test", "semester", "assessment"]
+timetable_keywords = ["timetable", "schedule", "class", "timing"]
+hostel_keywords = ["hostel", "dorm", "accommodation", "room"]
+scholarship_keywords = ["scholarship", "financial", "aid", "grant"]
+
+# Preprocessing
+def preprocess(text):
+    text = text.lower()
+    text = re.sub(r'[^\w\s]', '', text)
+    words = text.split()
+    words = [word for word in words if word not in stopwords]
+    return words
+
+# Intent Classification Function
+def classify_intent(user_input):
+    words = preprocess(user_input)
+
+    if any(word in admission_keywords for word in words):
+        return "Admission Intent"
+
+    elif any(word in exam_keywords for word in words):
+        return "Exam Intent"
+
+    elif any(word in timetable_keywords for word in words):
+        return "Timetable Intent"
+
+    elif any(word in hostel_keywords for word in words):
+        return "Hostel Intent"
+
+    elif any(word in scholarship_keywords for word in words):
+        return "Scholarship Intent"
+
+    else:
+        return "Unknown Intent"
+
+# Main Program
+print("🎓 Student Intent Classifier (type 'exit' to stop)")
+
+while True:
+    user_input = input("\nEnter your query: ")
+
+    if user_input.lower() == "exit":
+        print("Goodbye 👋")
+        break
+
+    intent = classify_intent(user_input)
+    print("Detected Intent:", intent)
