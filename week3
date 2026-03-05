@@ -1,0 +1,52 @@
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+# Store FAQs
+questions = [
+    "What is the admission process?",
+    "What are the college fees?",
+    "When is the exam schedule?",
+    "Is hostel facility available?",
+    "How to apply for scholarship?"
+]
+
+answers = [
+    "Admission form is available online.",
+    "Fee details are available on the website.",
+    "Exam schedule will be announced soon.",
+    "Hostel facilities are available.",
+    "Scholarship details are available online."
+]
+
+# Create TF-IDF Vectorizer
+vectorizer = TfidfVectorizer()
+
+# Convert FAQ questions into vectors
+faq_vectors = vectorizer.fit_transform(questions)
+
+def chatbot():
+    print("🎓 TF-IDF FAQ Chatbot Started (type 'exit' to stop)")
+
+    while True:
+        user_input = input("\nYou: ")
+
+        if user_input.lower() == "exit":
+            print("Bot: Goodbye 👋")
+            break
+
+        # Convert user input into vector
+        user_vector = vectorizer.transform([user_input])
+
+        # Calculate similarity
+        similarity = cosine_similarity(user_vector, faq_vectors)
+
+        # Get highest similarity index
+        best_match_index = similarity.argmax()
+
+        # If similarity is very low, show default message
+        if similarity[0][best_match_index] < 0.2:
+            print("Bot: Sorry, I don't understand.")
+        else:
+            print("Bot:", answers[best_match_index])
+
+chatbot()
