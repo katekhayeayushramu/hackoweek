@@ -1,0 +1,45 @@
+import re
+
+stopwords = ["is", "the", "a", "an", "of", "to", "in", "for", "on", "and", "are", "what"]
+
+spelling_dict = {
+    "admisson": "admission",
+    "exm": "exam",
+    "fee": "fees",
+    "scholrship": "scholarship"
+}
+
+def preprocess(text):
+    text = text.lower()
+    text = re.sub(r'[^\w\s]', '', text)
+    words = text.split()
+    words = [spelling_dict.get(word, word) for word in words]
+    words = [word for word in words if word not in stopwords]
+    return words
+
+def chatbot():
+    print("🎓 Student Chatbot Started (type 'exit' to stop)")
+
+    while True:
+        user_input = input("\nYou: ")
+
+        if user_input.lower() == "exit":
+            print("Bot: Goodbye 👋")
+            break
+
+        words = preprocess(user_input)
+
+        if "fees" in words:
+            print("Bot: Fee details are available on website.")
+        elif "admission" in words:
+            print("Bot: Admission form is available online.")
+        elif "exam" in words:
+            print("Bot: Exam schedule will be announced soon.")
+        elif "hostel" in words:
+            print("Bot: Hostel facilities are available.")
+        elif "scholarship" in words:
+            print("Bot: Scholarship details are available online.")
+        else:
+            print("Bot: Sorry, I don't understand.")
+
+chatbot()
