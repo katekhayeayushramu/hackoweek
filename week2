@@ -1,0 +1,58 @@
+import re
+
+# Stopwords
+stopwords = ["is", "the", "a", "an", "of", "to", "in", "for", "on", "and", "are", "what"]
+
+# Synonym Groups
+fees_keywords = ["fees", "fee", "tuition", "payment", "cost"]
+admission_keywords = ["admission", "apply", "enrollment", "register"]
+exam_keywords = ["exam", "test", "semester", "assessment"]
+hostel_keywords = ["hostel", "dorm", "accommodation", "room"]
+scholarship_keywords = ["scholarship", "financial", "aid", "grant"]
+
+# Preprocessing function
+def preprocess(text):
+    text = text.lower()
+    text = re.sub(r'[^\w\s]', '', text)
+    words = text.split()
+    words = [word for word in words if word not in stopwords]
+    return words
+
+# Chatbot Function
+def chatbot():
+    print("🎓 Synonym-Aware FAQ Bot Started (type 'exit' to stop)")
+
+    while True:
+        user_input = input("\nYou: ")
+
+        if user_input.lower() == "exit":
+            print("Bot: Goodbye 👋")
+            break
+
+        words = preprocess(user_input)
+
+        # Check Fees Synonyms
+        if any(word in fees_keywords for word in words):
+            print("Bot: Fee details are available on the website.")
+
+        # Check Admission Synonyms
+        elif any(word in admission_keywords for word in words):
+            print("Bot: Admission form is available online.")
+
+        # Check Exam Synonyms
+        elif any(word in exam_keywords for word in words):
+            print("Bot: Exam schedule will be announced soon.")
+
+        # Check Hostel Synonyms
+        elif any(word in hostel_keywords for word in words):
+            print("Bot: Hostel facilities are available.")
+
+        # Check Scholarship Synonyms
+        elif any(word in scholarship_keywords for word in words):
+            print("Bot: Scholarship details are available online.")
+
+        else:
+            print("Bot: Sorry, I don't understand.")
+
+# Run chatbot
+chatbot()
